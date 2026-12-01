@@ -600,46 +600,51 @@
         </div>
       </div>
 
-      <!-- Paper 2b: EquiJEPA -->
+      <!-- Paper 2b: FreeJEPA -->
       <div class="row paper-row align-items-center mt-40">
         <div class="col-md-4 paper-thumbnail">
           <div class="fig-slideshow" style="background:#fff; border-radius:10px; width:90%; aspect-ratio:16/10; overflow:hidden; position:relative; border:1px solid #eee;">
-            <img class="slide" src="images/publications/equijepa_slide1.webp" alt="EquiJEPA action-prototype concentration during training">
-            <img class="slide" src="images/publications/equijepa_slide2.webp" alt="EquiJEPA training and prototype reuse">
+            <img class="slide" src="images/publications/freejepa_slide1.webp" alt="FreeJEPA training architecture and predictor-free planning">
+            <img class="slide" src="images/publications/freejepa_slide2.webp" alt="FreeJEPA action decoding versus action-effect consistency during training">
           </div>
         </div>
         <div class="col-md-8">
           <div class="paper-info">
             <h3>
-              EquiJEPA: Learning Action Representations for Effect Prediction and Action Generation
+              FreeJEPA: Learning Composable Action Effects for Predictor-Free Latent World Model Inference
             </h3>
             <div class="paper-meta">
               Yuhai Wang, Haichao Zhang, Qi Yin, <strong>Rongxuan Zhou</strong>, Xiao Hu,
-              Yangming Shi, and Yang Ye
+              Yun Fu, Yangming Shi, and Yang Ye
               <br>
-              International Conference on Learning Representations (ICLR), 2027 (in submission)
+              Preprint, 2026 (in submission)
             </div>
             <div class="paper-links">
-              <a href="#" onclick="toggleAbs('absEquiJepa'); return false;">[Abstract]</a>
-              <a href="Research/EquiJEPA_ICLR2027.pdf" target="_blank" rel="noopener">[Paper]</a>
+              <a href="#" onclick="toggleAbs('absFreeJepa'); return false;">[Abstract]</a>
+              <a href="Research/FreeJEPA_2026.pdf" target="_blank" rel="noopener">[Paper]</a>
               <a href="https://github.com/Rongxuan-Zhou" target="_blank" rel="noopener">[Code]</a>
             </div>
-            <div class="abs-block" id="absEquiJepa">
+            <div class="abs-block" id="absFreeJepa">
               <p>
-                An action representation should describe how an action changes the world and help an
-                agent choose actions that produce a desired change. We introduce EquiJEPA, an
-                inverse-dynamics Joint Embedding Predictive Architecture that learns this
-                bidirectional connection in latent space. A state-blind effect head predicts latent
-                changes from actions alone, encouraging transitions induced by the same action to
-                concentrate around a shared prototype. Each transition consists of this prototype and
-                a residual capturing state-dependent departures, including contact and collision. The
-                prototypes provide concrete operations in latent space: an effect can be transferred
-                to a new state, combined with another effect, and decoded into an action through the
-                inverse head. Across simulated environments, we evaluate these operations through
-                physical execution, including cross-state reuse and action combinations absent from
-                training. EquiJEPA connects action-conditioned prediction with effect-conditioned
-                action generation, providing an explicit action representation for reuse and
-                compositional generalization.
+                Latent world models predict future states conditioned on actions, but accurate
+                prediction and action decoding do not require the same action to produce similar
+                latent transitions across states. We call this property action-effect consistency.
+                It allows an action&rsquo;s latent effect to be reused across states, enabling future
+                latents to be estimated by adding action effects to the current latent state. We
+                propose FreeJEPA, which encourages action-effect consistency by jointly training a
+                latent world model with a state-blind effect head that predicts latent transitions
+                from actions alone, pulling transitions associated with the same action toward a
+                shared prototype. An inverse head maps intended latent transitions to executable
+                actions. Across four simulated environments, FreeJEPA improves action-effect
+                consistency while retaining decodable agent and object state information. Its
+                prototypes support execution from new states and composition into unseen action
+                combinations. For planning, we replace rollouts of the predictor used during training
+                with sums of action effects to score candidate sequences. On Cube, under matched
+                initialization, this substitution matches or exceeds predictor-rollout success at
+                every tested search budget, with up to 89&times; fewer FLOPs and 9&ndash;55&times; lower
+                latency per planning call. At 128 candidates, success increases from 44% to 64%.
+                Applying the same substitution to the baseline representation reduces planning
+                success.
               </p>
             </div>
           </div>
@@ -661,8 +666,8 @@
               Proprioceptive Feedback for Humanoid Navigation
             </h3>
             <div class="paper-meta">
-              Yuhai Wang, <strong>Rongxuan Zhou</strong>, Chenghao Wang, Xianyao Li,
-              Zening Teng, Xiao Hu, Alireza Ramezani, Jing Du, and Yang Ye
+              Yuhai Wang, Chenghao Wang, Xianyao Li, Zening Teng, Xiao Hu,
+              <strong>Rongxuan Zhou</strong>, Alireza Ramezani, Jing Du, and Yang Ye
               <br>
               IEEE-RAS International Conference on Humanoid Robots (Humanoids), 2026
             </div>
