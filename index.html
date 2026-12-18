@@ -81,6 +81,12 @@
     section.research .paper-info .paper-links a:hover {
       text-decoration: underline;
     }
+    section.research .paper-info .paper-links a.link-disabled {
+      cursor: not-allowed;
+    }
+    section.research .paper-info .paper-links a.link-disabled:hover {
+      text-decoration: none;
+    }
     section.research .paper-info .paper-tag {
       display: inline-block;
       font-size: 11px;
@@ -621,6 +627,7 @@
             </div>
             <div class="paper-links">
               <a href="#" onclick="toggleAbs('absFreeJepa'); return false;">[Abstract]</a>
+              <a class="link-disabled" aria-disabled="true" title="Coming soon on arXiv">[Paper]</a>
               <a href="https://github.com/Rongxuan-Zhou" target="_blank" rel="noopener">[Code]</a>
             </div>
             <div class="abs-block" id="absFreeJepa">
